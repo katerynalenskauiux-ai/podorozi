@@ -1,0 +1,65 @@
+# Локальні налаштування Supabase CLI. На хмарному проєкті ці ж опції вмикаються в панелі
+# (Authentication → Providers), див. docs/RELEASE.md.
+project_id = "podorozi"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "podorozi://"
+additional_redirect_urls = ["podorozi://**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 600
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+template = "Код poDorozi: {{ .Code }}"
+max_frequency = "30s"
+
+# Тестовий номер для перевірки Apple (App Review): код завжди 123456, SMS не надсилається.
+[auth.sms.test_otp]
+380000000000 = "123456"
+
+[auth.sms.twilio]
+enabled = false
+account_sid = "env(TWILIO_ACCOUNT_SID)"
+message_service_sid = "env(TWILIO_MESSAGE_SERVICE_SID)"
+auth_token = "env(TWILIO_AUTH_TOKEN)"
+
+[auth.external.apple]
+enabled = true
+client_id = "env(APP_BUNDLE_ID)"
+secret = ""
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.air-alert]
+verify_jwt = false
