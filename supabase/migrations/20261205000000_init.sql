@@ -3,6 +3,14 @@
 
 create extension if not exists pg_net with schema extensions;
 
+-- Права для API Supabase (на випадок, якщо в проєкті вимкнено автоматичний доступ до нових таблиць).
+-- Що саме можна читати й змінювати, далі обмежують правила RLS і окремі revoke.
+grant usage on schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant select on tables to anon;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant usage, select on sequences to authenticated, service_role;
+
 -- ─────────────────────────────────────────────────────────────
 -- Налаштування тарифу для орієнтовної ціни (можна міняти без релізу)
 -- ─────────────────────────────────────────────────────────────
