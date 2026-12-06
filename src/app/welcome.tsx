@@ -1,4 +1,5 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
+import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -20,7 +21,8 @@ export default function Welcome() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (Platform.OS === 'ios') AppleAuthentication.isAvailableAsync().then(setAppleOk).catch(() => setAppleOk(false));
+    // В Expo Go вхід через Apple не працює (інший ідентифікатор застосунку)
+    if (Platform.OS === 'ios' && Constants.executionEnvironment !== 'storeClient') AppleAuthentication.isAvailableAsync().then(setAppleOk).catch(() => setAppleOk(false));
   }, []);
 
   async function signInWithApple() {
