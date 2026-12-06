@@ -70,7 +70,7 @@ App Store вимагає посилання на політику конфіде
 
 ```bash
 npm install
-npx expo install --check          # вирівнює версії під SDK 57
+npx expo install --check          # вирівнює версії під SDK 58
 npm install -g eas-cli
 eas login                          # 👤 акаунт expo.dev (безкоштовний)
 eas init                           # прив'язує проєкт, впише EAS_PROJECT_ID
