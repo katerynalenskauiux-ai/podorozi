@@ -70,8 +70,10 @@ const config: ExpoConfig = {
   ],
   experiments: { typedRoutes: false },
   extra: {
-    supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
-    supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+    // Публічні ключі проєкту podorozi в Supabase (безпечні: доступ обмежують правила RLS).
+    supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? 'https://rypfejirabxozayqdhzl.supabase.co',
+    supabaseAnonKey:
+      process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? 'sb_publishable_bK1cFRKexz427lUpEtiXTg_r2FvKQGv',
     supportEmail: process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'kateryna.lenska.uiux@gmail.com',
     legalBaseUrl:
       process.env.EXPO_PUBLIC_LEGAL_URL ?? 'https://katerynalenskauiux-ai.github.io/podorozi',

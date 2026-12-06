@@ -21,7 +21,7 @@
 
 | Частина | Технологія |
 |---|---|
-| Застосунок | Expo SDK 57, React Native 0.86, Expo Router, TypeScript |
+| Застосунок | Expo SDK 58, React Native 0.88, Expo Router, TypeScript |
 | Сервер | Supabase: Postgres з правилами доступу (RLS), Auth, Realtime, Storage, Edge Functions |
 | Карта | Apple Maps (react-native-maps), темна тема |
 | Сповіщення | Expo Push, надсилає сама база (pg_net) |
