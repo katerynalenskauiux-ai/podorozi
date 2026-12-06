@@ -1,13 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
 import { Redirect, Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Glass, type IconName, T } from '@/components/ui';
 import { useApp } from '@/providers/app';
 import { colors } from '@/theme';
+
+type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 const ICONS: Record<string, [IconName, IconName]> = {
   home: ['home-outline', 'home'],
