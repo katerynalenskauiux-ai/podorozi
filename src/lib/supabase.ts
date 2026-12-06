@@ -18,7 +18,7 @@ const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? extra.supabaseAnonK
 
 export const isConfigured = url.startsWith('https://') && anonKey.length > 20;
 // Вхід за номером потребує SMS-провайдера (Twilio тощо). Без нього: EXPO_PUBLIC_PHONE_AUTH=off
-export const PHONE_AUTH = (process.env.EXPO_PUBLIC_PHONE_AUTH ?? 'on') !== 'off';
+export const PHONE_AUTH = (process.env.EXPO_PUBLIC_PHONE_AUTH ?? 'off') === 'on';
 export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? extra.supportEmail ?? '';
 export const LEGAL_URL = (process.env.EXPO_PUBLIC_LEGAL_URL ?? extra.legalBaseUrl ?? '').replace(/\/$/, '');
 
